@@ -170,11 +170,20 @@ window_rules:
       - window_process: { equals: "mmc" }
       - window_process: { equals: "vmconnect" }
       - window_process: { equals: "NeatDM" }
+      - window_process: { equals: "msrdc" }
+        window_class: { regex: "RAIL_WINDOW" }
+      - window_process: { equals: "1Remote" }
+      - window_process: { equals: "UniGetUI" }
+      - window_process: { equals: "navicat" }
+        window_class: { regex: "TConnectionForm|TConnectionDialogForm" }
+      - window_process: { equals: "VirtualBox" }
+      - window_process: { equals: "VirtualBoxVM" }
 
   - commands: ["set-floating --centered"]
     match:
       - window_process: { equals: "Cursor" }
         window_title: { regex: "[^Cursor Agents]" }
+      - window_process: { equals: "Zed" }
       - window_process: { equals: "Taskmgr" }
       - window_process: { equals: "v2rayN" }
       - window_process: { equals: "perfmon" }
