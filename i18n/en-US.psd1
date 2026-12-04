@@ -351,6 +351,9 @@
 
     # --- Main flow ---
     'setup.ps7.required'                     = "Windots setup requires PowerShell 7+ (pwsh).`nRun install.ps1 first, or: pwsh -File setup.ps1"
+    'personal.mode.prompt'                   = 'Personal config directory is missing. Use a git repository? Otherwise symlink a local directory'
+    'personal.git.prompt'                    = 'Git address (full URL, or GitHub user[/repo]; repo defaults to windots)'
+    'personal.link.prompt'                   = 'Local repository path'
     'setup.state.title'                      = '=== Saved Configuration Found ==='
     'setup.state.timestamp'                  = 'Last saved       : {0}'
     'setup.state.proxy'                      = 'Proxy            : {0}'

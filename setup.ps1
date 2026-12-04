@@ -1,4 +1,4 @@
-﻿# =====================================================================
+# =====================================================================
 # Windots Setup  (setup.ps1)
 # 需要 PowerShell 7+（pwsh）；首次安装请使用 install.ps1
 # 编码：UTF-8 无 BOM
@@ -170,6 +170,20 @@ switch ($cmd) {
         exit 0
     }
     'init' {
+        $personalRoot = Resolve-WindotsPersonalConfig -UserHome $HOME -Ask {
+            $useGit = Read-YesNo -Prompt (msg 'personal.mode.prompt') -Default $true
+            if ($useGit) {
+                return [pscustomobject]@{
+                    Mode       = 'git'
+                    GitAddress = Read-Text -Prompt (msg 'personal.git.prompt')
+                }
+            }
+            return [pscustomobject]@{
+                Mode      = 'link'
+                LocalPath = Read-Text -Prompt (msg 'personal.link.prompt')
+            }
+        }
+        $ctx | Add-Member -NotePropertyName PersonalRoot -NotePropertyValue $personalRoot -Force
         if (-not $state -or $Reconfigure) {
             $state = Invoke-Interactive -Ctx $ctx
             if ($null -eq $state) { exit 0 }
