@@ -45,32 +45,32 @@ $catalogJson = @'
           "description": "nested",
           "packages": [
             {
-              "id": "7zip",
-              "name": "7zip",
-              "version": "26.06",
-              "source": "main",
-              "manager": "scoop",
+              "Id": "7zip",
+              "Name": "7zip",
+              "Version": "26.06",
+              "Source": "main",
+              "ManagerName": "scoop",
               "defaultSelected": true,
               "description": "archiver",
               "scope": "user",
               "configs": [{ "src": "dotfiles/7zip", "dest": "SCOOP_PATH\\persist\\7zip" }]
             },
             {
-              "id": "bat",
-              "name": "bat",
-              "version": "0.24.0",
-              "source": "main",
-              "manager": "scoop",
+              "Id": "bat",
+              "Name": "bat",
+              "Version": "0.24.0",
+              "Source": "main",
+              "ManagerName": "scoop",
               "defaultSelected": false,
               "description": "cat",
               "scope": "machine"
             },
             {
-              "id": "sudo",
-              "name": "sudo",
-              "version": "0.1.0",
-              "source": "main",
-              "manager": "scoop",
+              "Id": "sudo",
+              "Name": "sudo",
+              "Version": "0.1.0",
+              "Source": "main",
+              "ManagerName": "scoop",
               "defaultSelected": true,
               "description": "elevation",
               "scope": "machine"
@@ -84,15 +84,15 @@ $catalogJson = @'
       "title": "Apps",
       "packages": [
         {
-          "id": "Git.Git",
-          "name": "Git",
-          "version": "2.47.0",
-          "source": "winget",
-          "manager": "winget",
+          "Id": "Git.Git",
+          "Name": "Git",
+          "Version": "2.47.0",
+          "Source": "winget",
+          "ManagerName": "winget",
           "defaultSelected": true,
           "description": "git",
           "scope": "machine",
-          "installationOptions": { "version": "2.47.0" }
+          "InstallationOptions": { "Version": "2.47.0" }
         }
       ]
     }
@@ -110,6 +110,8 @@ try {
     Assert-Equal -Actual $selection.Count -Expected 3 -Message 'missing bundle uses only default-selected packages'
     $ids = @($selection | ForEach-Object { [string]$_.Id })
     Assert-True -Condition ($ids -contains '7zip' -and $ids -contains 'Git.Git' -and $ids -contains 'sudo' -and $ids -notcontains 'bat') -Message 'default selection skips packages that are not default-selected'
+    $selectedSeven = @($selection | Where-Object { $_.Id -eq '7zip' } | Select-Object -First 1)
+    Assert-Equal -Actual $selectedSeven.description -Expected 'archiver' -Message 'selection keeps the catalog candidate until handoff'
 
     $exported = Export-WindotsCatalogBundle -ConfigRoot $root -WhatIf
     Assert-True -Condition (-not (Test-Path -LiteralPath $bundlePath)) -Message 'WhatIf must not create packages.ubundle'

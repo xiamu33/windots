@@ -16,24 +16,27 @@ function ConvertTo-UbundlePackage {
     param($Package)
 
     $entry = [ordered]@{
-        Id          = [string]$Package.id
-        Name        = [string]$Package.name
-        Version     = [string]$Package.version
-        Source      = [string]$Package.source
-        ManagerName = [string]$Package.manager
+        Id          = [string]$Package.Id
+        Name        = [string]$Package.Name
+        Version     = [string]$Package.Version
+        Source      = [string]$Package.Source
+        ManagerName = [string]$Package.ManagerName
     }
 
     $options = [ordered]@{}
     $pin = ''
-    if ($null -ne $Package.installationOptions -and $null -ne $Package.installationOptions.version) {
-        $pin = [string]$Package.installationOptions.version
+    if ($null -ne $Package.InstallationOptions -and $null -ne $Package.InstallationOptions.Version) {
+        $pin = [string]$Package.InstallationOptions.Version
     }
     if (-not [string]::IsNullOrWhiteSpace($pin)) {
         $options['Version'] = $pin
     }
 
-    $manager = [string]$Package.manager
+    $manager = [string]$Package.ManagerName
     $scope = [string]$Package.scope
+    if ([string]::IsNullOrWhiteSpace($scope) -and $null -ne $Package.InstallationOptions) {
+        $scope = [string]$Package.InstallationOptions.InstallationScope
+    }
     if ($manager -eq 'winget' -and $scope -eq 'machine') {
         $options['InstallationScope'] = 'machine'
     }
@@ -55,7 +58,7 @@ function Get-DefaultSelectedPackages {
     if ($null -ne $Node.packages) {
         foreach ($package in @($Node.packages)) {
             if ($package.defaultSelected -eq $true) {
-                $found.Add((ConvertTo-UbundlePackage -Package $package))
+                $found.Add($package)
             }
         }
     }
@@ -95,9 +98,10 @@ function Export-WindotsCatalogBundle {
     )
 
     $selection = @(Get-WindotsCatalogSelection -ConfigRoot $ConfigRoot)
+    $projected = @(foreach ($package in $selection) { ConvertTo-UbundlePackage -Package $package })
     $payload = [ordered]@{
         export_version = 3
-        packages       = $selection
+        packages       = $projected
     }
 
     if (-not $WhatIf) {
