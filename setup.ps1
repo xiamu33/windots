@@ -223,6 +223,7 @@ switch ($cmd) {
         if (Test-Path -LiteralPath (Join-Path $personalRoot 'packages.json')) {
             Invoke-WindotsBootstrap -Ctx $ctx -State $state
             Invoke-WindotsCatalogInstall -ConfigRoot $personalRoot -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx -Elevate
+            Invoke-WindotsChezmoi -Ctx $ctx -State $state
         }
         else {
             Invoke-Init -Ctx $ctx -State $state

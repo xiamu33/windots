@@ -26,6 +26,7 @@ $_libDir = $PSScriptRoot
 . "$_libDir\commands\interactive.ps1"
 . "$_libDir\commands\bootstrap.ps1"
 . "$_libDir\commands\catalog-install.ps1"
+. "$_libDir\commands\chezmoi.ps1"
 . "$_libDir\commands\init.ps1"
 . "$_libDir\commands\install.ps1"
 . "$_libDir\commands\migrate.ps1"
