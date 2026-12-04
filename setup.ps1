@@ -215,7 +215,12 @@ switch ($cmd) {
                 if ($null -eq $state) { exit 0 }
             }
         }
-        Invoke-Init -Ctx $ctx -State $state
+        if ($null -ne $personalCatalog) {
+            Invoke-WindotsBootstrap -Ctx $ctx -State $state
+        }
+        else {
+            Invoke-Init -Ctx $ctx -State $state
+        }
         exit 0
     }
     default {
