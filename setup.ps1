@@ -184,6 +184,8 @@ switch ($cmd) {
             }
         }
         $ctx | Add-Member -NotePropertyName PersonalRoot -NotePropertyValue $personalRoot -Force
+        $personalCatalog = Import-WindotsPersonalCatalog -PersonalRoot $personalRoot
+        $ctx | Add-Member -NotePropertyName PersonalCatalog -NotePropertyValue $personalCatalog -Force
         if (-not $state -or $Reconfigure) {
             $state = Invoke-Interactive -Ctx $ctx
             if ($null -eq $state) { exit 0 }

@@ -354,6 +354,8 @@
     'personal.mode.prompt'                   = 'Personal config directory is missing. Use a git repository? Otherwise symlink a local directory'
     'personal.git.prompt'                    = 'Git address (full URL, or GitHub user[/repo]; repo defaults to windots)'
     'personal.link.prompt'                   = 'Local repository path'
+    'personal.git.clone.fail'                = 'git clone failed ({0}): {1}'
+    'personal.dir.missing'                   = 'Personal config directory is missing: {0}'
     'setup.state.title'                      = '=== Saved Configuration Found ==='
     'setup.state.timestamp'                  = 'Last saved       : {0}'
     'setup.state.proxy'                      = 'Proxy            : {0}'

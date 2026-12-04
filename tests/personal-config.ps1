@@ -51,9 +51,16 @@ try {
     $resolved = Resolve-WindotsPersonalConfig -UserHome $fixtureHome -Ask { $script:asked = $true; throw 'should not ask' }
     Assert-True -Condition (-not $asked) -Message 'existing directory does not ask for an address'
     Assert-Equal -Actual $resolved -Expected $personal -Message 'existing directory is the personal config path'
-    $selection = @(Get-WindotsCatalogSelection -ConfigRoot $resolved)
+    $selection = @(Import-WindotsPersonalCatalog -PersonalRoot $resolved)
     Assert-Equal -Actual $selection[0].Id -Expected 'from-personal' -Message 'catalog is read from the personal directory'
     Assert-True -Condition ($selection[0].Id -ne 'from-program') -Message 'catalog is not read from the program directory'
+
+    $emptyHome = New-FixtureRoot
+    $emptyPersonal = Get-WindotsPersonalConfigPath -UserHome $emptyHome
+    New-Item -ItemType Directory -Path $emptyPersonal -Force | Out-Null
+    $emptyCatalog = Import-WindotsPersonalCatalog -PersonalRoot $emptyPersonal
+    Assert-True -Condition ($null -eq $emptyCatalog) -Message 'missing packages.json does not fall back to another directory'
+    Remove-Item -LiteralPath $emptyHome -Recurse -Force -ErrorAction SilentlyContinue
 }
 finally {
     Remove-Item -LiteralPath $fixtureHome -Recurse -Force -ErrorAction SilentlyContinue
@@ -95,7 +102,7 @@ finally {
 }
 
 $setup = Get-Content -LiteralPath (Join-Path (Split-Path $PSScriptRoot -Parent) 'setup.ps1') -Raw
-Assert-True -Condition ($setup -match 'Resolve-WindotsPersonalConfig') -Message 'init command resolves the personal config directory'
+Assert-True -Condition ($setup -match 'Import-WindotsPersonalCatalog') -Message 'init reads the catalog from the personal directory'
 
 if ($script:Failed -gt 0) {
     Write-Host "$($script:Failed) assertion(s) failed"

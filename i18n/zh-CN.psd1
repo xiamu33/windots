@@ -354,6 +354,8 @@
     'personal.mode.prompt'                   = '个人配置目录不存在。使用 git 仓库吗？否则改为本地目录的软链接'
     'personal.git.prompt'                    = 'git 地址（完整 URL，或 GitHub 用户名[/仓库名]，仓库名默认 windots）'
     'personal.link.prompt'                   = '本地仓库路径'
+    'personal.git.clone.fail'                = 'git clone 失败（{0}）：{1}'
+    'personal.dir.missing'                   = '个人配置目录不存在：{0}'
     'setup.state.title'                      = '=== 发现已保存的配置 ==='
     'setup.state.timestamp'                  = '上次保存时间 : {0}'
     'setup.state.proxy'                      = '代理         : {0}'

@@ -63,7 +63,7 @@ function Resolve-WindotsPersonalConfig {
         $remote = Resolve-WindotsGitRemote -Address $GitAddress
         & git clone -- $remote $dest
         if ($LASTEXITCODE -ne 0) {
-            throw "git clone failed ($LASTEXITCODE): $remote"
+            throw (msg 'personal.git.clone.fail' $LASTEXITCODE $remote)
         }
         return $dest
     }
@@ -74,5 +74,15 @@ function Resolve-WindotsPersonalConfig {
         return $dest
     }
 
-    throw "personal config directory is missing: $dest"
+    throw (msg 'personal.dir.missing' $dest)
+}
+
+function Import-WindotsPersonalCatalog {
+    param([Parameter(Mandatory)][string] $PersonalRoot)
+
+    $catalogPath = Join-Path $PersonalRoot 'packages.json'
+    if (-not (Test-Path -LiteralPath $catalogPath)) {
+        return $null
+    }
+    return @(Get-WindotsCatalogSelection -ConfigRoot $PersonalRoot)
 }
