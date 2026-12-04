@@ -144,6 +144,11 @@ switch ($cmd) {
             Write-Err (msg 'install.state.missing.err')
             exit 1
         }
+        $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
+        if (Test-Path -LiteralPath (Join-Path $personal 'packages.json')) {
+            Invoke-WindotsCatalogInstall -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx
+            exit 0
+        }
         $plan = Invoke-InteractivePackages -Ctx $ctx -State $state
         if ($null -eq $plan) { exit 0 }
         Invoke-Install -Ctx $ctx -Plan $plan
@@ -217,6 +222,7 @@ switch ($cmd) {
         }
         if (Test-Path -LiteralPath (Join-Path $personalRoot 'packages.json')) {
             Invoke-WindotsBootstrap -Ctx $ctx -State $state
+            Invoke-WindotsCatalogInstall -ConfigRoot $personalRoot -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx -Elevate
         }
         else {
             Invoke-Init -Ctx $ctx -State $state
