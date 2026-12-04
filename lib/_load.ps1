@@ -10,6 +10,7 @@ $_libDir = $PSScriptRoot
 . "$_libDir\i18n.ps1"
 . "$_libDir\config.ps1"
 . "$_libDir\catalog.ps1"
+. "$_libDir\catalog-sync.ps1"
 . "$_libDir\personal-config.ps1"
 . "$_libDir\context.ps1"
 . "$_libDir\detect.ps1"

@@ -39,6 +39,12 @@ function Invoke-Harvest {
 
     Write-Step (msg 'harvest.title')
 
+    $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
+    if (Test-Path -LiteralPath (Join-Path $personal 'packages.json')) {
+        Invoke-WindotsCatalogHarvest -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $State -WhatIf:$Ctx.WhatIf
+        return
+    }
+
     $allItems = Get-SelectedPackageItems -State $State -PackagesDef $Ctx.Packages
     if ($PackageNames.Count -gt 0) {
         $wanted = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)

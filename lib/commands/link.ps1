@@ -10,6 +10,12 @@ function Invoke-Link {
 
     Write-Step (msg 'link.title')
 
+    $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
+    if (Test-Path -LiteralPath (Join-Path $personal 'packages.json')) {
+        Invoke-WindotsCatalogLink -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $State -WhatIf:$Ctx.WhatIf
+        return
+    }
+
     $allItems = Get-SelectedPackageItems -State $State -PackagesDef $Ctx.Packages
     Invoke-PersistDriftSync -Ctx $Ctx -State $State
     $extras = @($Ctx.Packages.Extras)
