@@ -371,7 +371,10 @@
     'setup.reconfigure.init.hint'            = '-Reconfigure 仅对 init 有效，请使用 windots init -Reconfigure'
     'setup.cmd.unknown'                      = '未知子命令：{0}'
     'catalog.missing'                        = '个人配置目录里没有 packages.json'
-    'setup.cmd.hint'                         = '可用子命令：init, install (i), update (up), clean, link, harvest (hv), cd'
+    'merge.bundle.missing'                   = '个人配置目录里没有 packages.ubundle，先从 UniGetUI 导出'
+    'merge.plan'                             = '将把 packages.ubundle 合并进 packages.json'
+    'merge.done'                             = '已把 UniGetUI 导出合并进 packages.json'
+    'setup.cmd.hint'                         = '可用子命令：init, install (i), update (up), clean, link, harvest (hv), merge, cd'
 
     # --- cd ---
     'cd.done'                                = '已进入 {0}'

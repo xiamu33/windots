@@ -4,13 +4,48 @@
 # 清单里的软件不经过 scoop 或 winget。
 # =====================================================================
 
+function Resolve-WindotsUniGetExecutable {
+    param(
+        [Parameter(Mandatory)][string] $Name,
+        [string[]] $SearchPaths
+    )
+
+    $dirs = [System.Collections.Generic.List[string]]::new()
+    if ($PSBoundParameters.ContainsKey('SearchPaths')) {
+        foreach ($dir in @($SearchPaths)) {
+            if (-not [string]::IsNullOrWhiteSpace($dir)) { $dirs.Add($dir.Trim()) }
+        }
+    }
+    else {
+        $cmd = Get-Command -Name $Name -ErrorAction SilentlyContinue
+        if ($cmd -and $cmd.Source -and (Test-Path -LiteralPath $cmd.Source)) {
+            return [string]$cmd.Source
+        }
+        foreach ($scope in @('User', 'Machine')) {
+            $raw = [Environment]::GetEnvironmentVariable('Path', $scope)
+            if ([string]::IsNullOrWhiteSpace($raw)) { continue }
+            foreach ($dir in ($raw -split ';')) {
+                if (-not [string]::IsNullOrWhiteSpace($dir)) { $dirs.Add($dir.Trim()) }
+            }
+        }
+    }
+
+    foreach ($dir in $dirs) {
+        $candidate = Join-Path $dir $Name
+        if (Test-Path -LiteralPath $candidate) {
+            return [System.IO.Path]::GetFullPath($candidate)
+        }
+    }
+    return $null
+}
+
 function Start-WindotsUniGetSession {
     param([switch] $Elevate)
 
-    $cmd = Get-Command -Name 'UniGetUI.exe' -ErrorAction SilentlyContinue
-    if (-not $cmd) { return }
+    $exe = Resolve-WindotsUniGetExecutable -Name 'UniGetUI.exe'
+    if (-not $exe) { throw '找不到 UniGetUI.exe。当前会话的 PATH 里没有它，用户和系统 PATH 里也没有。' }
     $startArgs = @{
-        FilePath     = $cmd.Source
+        FilePath     = $exe
         ArgumentList = '--headless'
         WindowStyle  = 'Hidden'
     }
@@ -19,7 +54,9 @@ function Start-WindotsUniGetSession {
 }
 
 function Test-WindotsUniGetSession {
-    $output = & uniget status 2>&1 | Out-String
+    $exe = Resolve-WindotsUniGetExecutable -Name 'uniget.exe'
+    if (-not $exe) { throw '找不到 uniget.exe。当前会话的 PATH 里没有它，用户和系统 PATH 里也没有。' }
+    $output = & $exe status 2>&1 | Out-String
     if ($LASTEXITCODE -eq 3) { return $false }
     try {
         $status = $output | ConvertFrom-Json
@@ -34,7 +71,9 @@ function Test-WindotsUniGetSession {
 function Invoke-WindotsUniGet {
     param([Parameter(Mandatory)][string[]] $ArgumentList)
 
-    & uniget @ArgumentList
+    $exe = Resolve-WindotsUniGetExecutable -Name 'uniget.exe'
+    if (-not $exe) { throw '找不到 uniget.exe。当前会话的 PATH 里没有它，用户和系统 PATH 里也没有。' }
+    & $exe @ArgumentList
     if ($LASTEXITCODE -ne 0) {
         throw "uniget $($ArgumentList -join ' ') failed with exit $LASTEXITCODE"
     }

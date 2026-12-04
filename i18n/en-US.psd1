@@ -371,7 +371,10 @@
     'setup.reconfigure.init.hint'            = '-Reconfigure only applies to init; use windots init -Reconfigure'
     'setup.cmd.unknown'                      = 'Unknown command: {0}'
     'catalog.missing'                        = 'packages.json is missing from the personal config directory'
-    'setup.cmd.hint'                         = 'Available commands: init, install (i), update (up), clean, link, harvest (hv), cd'
+    'merge.bundle.missing'                   = 'packages.ubundle is missing from the personal config directory. Export it from UniGetUI first.'
+    'merge.plan'                             = 'Would merge packages.ubundle into packages.json'
+    'merge.done'                             = 'Merged the UniGetUI export into packages.json'
+    'setup.cmd.hint'                         = 'Available commands: init, install (i), update (up), clean, link, harvest (hv), merge, cd'
 
     # --- cd ---
     'cd.done'                                = 'Changed directory to {0}'

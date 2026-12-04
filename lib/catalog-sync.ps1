@@ -86,11 +86,11 @@ function Get-WindotsCatalogConfigLinks {
         if ($null -eq $package) { continue }
         $key = Get-WindotsPackageIdentity -Package $package
         if (-not $wanted.ContainsKey($key)) { continue }
-        if ($null -eq $package.configs) { continue }
-        foreach ($config in @($package.configs)) {
+        $configs = @(Get-WindotsNoteProperty -Object $package -Name 'configs')
+        foreach ($config in $configs) {
             if ($null -eq $config) { continue }
-            $src = [string]$config.src
-            $dest = [string]$config.dest
+            $src = [string](Get-WindotsNoteProperty -Object $config -Name 'src')
+            $dest = [string](Get-WindotsNoteProperty -Object $config -Name 'dest')
             if ([string]::IsNullOrWhiteSpace($src) -or [string]::IsNullOrWhiteSpace($dest)) { continue }
             $links.Add([pscustomobject]@{
                     Src  = (Expand-WindotsCatalogPath -Path $src -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot)

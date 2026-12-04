@@ -26,6 +26,7 @@ $_libDir = $PSScriptRoot
 . "$_libDir\commands\interactive.ps1"
 . "$_libDir\commands\bootstrap.ps1"
 . "$_libDir\commands\catalog-install.ps1"
+. "$_libDir\commands\catalog-prompt.ps1"
 . "$_libDir\commands\catalog-questions.ps1"
 . "$_libDir\commands\chezmoi.ps1"
 . "$_libDir\commands\init.ps1"
@@ -37,4 +38,5 @@ $_libDir = $PSScriptRoot
 . "$_libDir\commands\update.ps1"
 . "$_libDir\commands\link.ps1"
 . "$_libDir\commands\harvest.ps1"
+. "$_libDir\commands\merge.ps1"
 . "$_libDir\commands\cd.ps1"

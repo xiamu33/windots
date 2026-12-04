@@ -1,6 +1,7 @@
 # Acceptance checks for catalog link and harvest.
 # Run: pwsh -NoProfile -File tests/catalog-sync.ps1
 $ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\catalog.ps1')
 . (Join-Path $PSScriptRoot '..\lib\catalog-sync.ps1')
 
@@ -39,7 +40,8 @@ try {
     $catalog = @'
 {"groups":[{"title":"CLI","packages":[
   {"Id":"7zip","Name":"7zip","Version":"1","Source":"main","ManagerName":"scoop","defaultSelected":true,"configs":[{"src":"dotfiles/7zip/a.txt","dest":"SCOOP_PATH\\persist\\7zip\\a.txt"}]},
-  {"Id":"bat","Name":"bat","Version":"1","Source":"main","ManagerName":"scoop","defaultSelected":false,"configs":[{"src":"dotfiles/bat/b.txt","dest":"SCOOP_PATH\\persist\\bat\\b.txt"}]}
+  {"Id":"bat","Name":"bat","Version":"1","Source":"main","ManagerName":"scoop","defaultSelected":false,"configs":[{"src":"dotfiles/bat/b.txt","dest":"SCOOP_PATH\\persist\\bat\\b.txt"}]},
+  {"Id":"git","Name":"Git","Version":"1","Source":"winget","ManagerName":"winget","defaultSelected":true}
 ]}]}
 '@
     Write-Utf8 -Path (Join-Path $root 'packages.json') -Text $catalog

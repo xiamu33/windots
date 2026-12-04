@@ -124,6 +124,19 @@ finally {
     Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue
 }
 
+$toolRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("windots-uniget-" + [guid]::NewGuid().ToString('n'))
+New-Item -ItemType Directory -Path $toolRoot | Out-Null
+try {
+    $fake = Join-Path $toolRoot 'uniget.exe'
+    New-Item -ItemType File -Path $fake | Out-Null
+    $resolved = Resolve-WindotsUniGetExecutable -Name 'uniget.exe' -SearchPaths @($toolRoot)
+    Assert-Equal -Actual $resolved -Expected ([System.IO.Path]::GetFullPath($fake)) -Message 'uniget is found from a saved PATH entry when the session PATH lacks it'
+    Assert-Equal -Actual (Resolve-WindotsUniGetExecutable -Name 'uniget.exe' -SearchPaths @()) -Expected $null -Message 'a missing uniget executable is reported as not found'
+}
+finally {
+    Remove-Item -LiteralPath $toolRoot -Recurse -Force -ErrorAction SilentlyContinue
+}
+
 if ($script:Failed -gt 0) {
     Write-Host "$($script:Failed) assertion(s) failed"
     exit 1

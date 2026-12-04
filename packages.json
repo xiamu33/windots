@@ -1,0 +1,641 @@
+{
+  "groups": [
+    {
+      "title": "CLI 命令行",
+      "groups": [
+        {
+          "title": "基础工具",
+          "defaultSelected": true,
+          "packages": [
+            {
+              "Id": "7zip",
+              "Name": "7zip",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "压缩/解压工具"
+            },
+            {
+              "Id": "aria2",
+              "Name": "aria2",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": false,
+              "description": "多线程下载工具"
+            },
+            {
+              "Id": "curl",
+              "Name": "curl",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "命令行 HTTP 客户端"
+            },
+            {
+              "Id": "fd",
+              "Name": "fd",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "更快的 find 替代"
+            },
+            {
+              "Id": "fzf",
+              "Name": "fzf",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "模糊搜索工具"
+            },
+            {
+              "Id": "jq",
+              "Name": "jq",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "JSON 命令行处理器"
+            },
+            {
+              "Id": "ripgrep",
+              "Name": "ripgrep",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "更快的 grep 替代"
+            },
+            {
+              "Id": "scoop-search",
+              "Name": "scoop-search",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Scoop 包模糊搜索"
+            },
+            {
+              "Id": "sudo",
+              "Name": "sudo",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": false,
+              "description": "以管理员身份运行命令"
+            },
+            {
+              "Id": "uutils-coreutils",
+              "Name": "uutils-coreutils",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": false,
+              "description": "GNU coreutils 的 Rust 实现"
+            },
+            {
+              "Id": "zoxide",
+              "Name": "zoxide",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "智能目录跳转（cd 增强）"
+            }
+          ]
+        },
+        {
+          "title": "增强替代",
+          "packages": [
+            {
+              "Id": "bat",
+              "Name": "bat",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "带语法高亮的 cat 替代"
+            },
+            {
+              "Id": "bottom",
+              "Name": "bottom",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "系统资源监控 TUI"
+            },
+            {
+              "Id": "btop",
+              "Name": "btop",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "系统资源监控 TUI"
+            },
+            {
+              "Id": "delta",
+              "Name": "delta",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "git diff 高亮增强"
+            },
+            {
+              "Id": "dust",
+              "Name": "dust",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "可视化磁盘占用分析（du 替代）"
+            },
+            {
+              "Id": "duf",
+              "Name": "duf",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "彩色磁盘空间概览（df 替代）"
+            },
+            {
+              "Id": "eza",
+              "Name": "eza",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "更好的 ls 替代"
+            },
+            {
+              "Id": "glow",
+              "Name": "glow",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "终端 Markdown 渲染与浏览"
+            },
+            {
+              "Id": "hyperfine",
+              "Name": "hyperfine",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "命令行基准测试工具"
+            },
+            {
+              "Id": "jd",
+              "Name": "jd",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "JSON diff 工具"
+            },
+            {
+              "Id": "lsd",
+              "Name": "lsd",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "更好的 ls 替代（eza 替代）"
+            },
+            {
+              "Id": "tealdeer",
+              "Name": "tealdeer",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "简化版命令手册（tldr Rust 实现）"
+            },
+            {
+              "Id": "tldr",
+              "Name": "tldr",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "简化版命令手册"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "终端与会话",
+      "groups": [
+        {
+          "title": "终端与 Shell",
+          "packages": [
+            {
+              "Id": "alacritty",
+              "Name": "alacritty",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "GPU 加速终端模拟器"
+            },
+            {
+              "Id": "neovim",
+              "Name": "neovim",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "基于 Vim 的现代编辑器"
+            },
+            {
+              "Id": "nu",
+              "Name": "nushell",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "现代结构化 Shell"
+            },
+            {
+              "Id": "rio",
+              "Name": "rio",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "现代终端模拟器"
+            },
+            {
+              "Id": "vim",
+              "Name": "vim",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "经典终端编辑器"
+            },
+            {
+              "Id": "zellij",
+              "Name": "zellij",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "终端多路复用器"
+            }
+          ]
+        },
+        {
+          "title": "体验增强",
+          "packages": [
+            {
+              "Id": "atuin",
+              "Name": "atuin",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Shell 历史同步与搜索"
+            },
+            {
+              "Id": "fastfetch",
+              "Name": "fastfetch",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "系统信息快速展示"
+            },
+            {
+              "Id": "abgox.PSCompletions",
+              "Name": "PSCompletions",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "PowerShell 补全增强"
+            },
+            {
+              "Id": "starship",
+              "Name": "starship",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "跨 shell 提示符"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "开发与配置",
+      "groups": [
+        {
+          "title": "语言运行时",
+          "packages": [
+            {
+              "Id": "fnm",
+              "Name": "fnm",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "快速 Node.js 版本管理器"
+            },
+            {
+              "Id": "mise",
+              "Name": "mise",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "defaultSelected": true,
+              "description": "多语言版本管理器（asdf 替代）"
+            },
+            {
+              "Id": "pnpm",
+              "Name": "pnpm",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "高效的 Node.js 包管理器"
+            },
+            {
+              "Id": "rust",
+              "Name": "rust",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Rust 工具链"
+            }
+          ]
+        },
+        {
+          "title": "开发工具",
+          "packages": [
+            {
+              "Id": "adb",
+              "Name": "adb",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Android SDK 平台工具（adb/fastboot）"
+            },
+            {
+              "Id": "direnv",
+              "Name": "direnv",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "目录级环境变量自动加载"
+            },
+            {
+              "Id": "helm",
+              "Name": "helm",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Kubernetes 包管理器"
+            },
+            {
+              "Id": "just",
+              "Name": "just",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "项目命令脚本运行器（justfile）"
+            },
+            {
+              "Id": "lazygit",
+              "Name": "lazygit",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Git TUI 客户端"
+            },
+            {
+              "Id": "yazi",
+              "Name": "yazi",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "终端文件管理器"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "桌面软件",
+      "groups": [
+        {
+          "title": "编辑器与笔记",
+          "packages": [
+            {
+              "Id": "Ruihu.Apifox",
+              "Name": "apifox",
+              "Source": "winget",
+              "ManagerName": "winget",
+              "description": "API 文档、调试与 Mock 平台"
+            },
+            {
+              "Id": "obsidian",
+              "Name": "obsidian",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "本地 Markdown 知识库"
+            },
+            {
+              "Id": "trae",
+              "Name": "trae",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "AI 编程 IDE"
+            },
+            {
+              "Id": "vscode",
+              "Name": "vscode",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Visual Studio Code 编辑器"
+            },
+            {
+              "Id": "zed",
+              "Name": "zed",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "高性能多人协作代码编辑器"
+            }
+          ]
+        },
+        {
+          "title": "开发工具",
+          "packages": [
+            {
+              "Id": "cc-switch",
+              "Name": "cc-switch",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Claude Code / Codex / Gemini CLI 等供应商切换助手"
+            },
+            {
+              "Id": "dbeaver",
+              "Name": "dbeaver",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "通用数据库管理工具"
+            },
+            {
+              "Id": "rider",
+              "Name": "rider",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "JetBrains .NET IDE"
+            },
+            {
+              "Id": "unigetui",
+              "Name": "unigetui",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Scoop/WinGet 等包管理 GUI"
+            }
+          ]
+        },
+        {
+          "title": "远程与网络",
+          "packages": [
+            {
+              "Id": "rustdesk",
+              "Name": "rustdesk",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "开源远程桌面"
+            },
+            {
+              "Id": "sunshine",
+              "Name": "sunshine",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Moonlight 串流 Host"
+            },
+            {
+              "Id": "v2rayn",
+              "Name": "v2rayn",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "V2Ray/Xray 代理 GUI 客户端"
+            }
+          ]
+        },
+        {
+          "title": "效率增强",
+          "packages": [
+            {
+              "Id": "altsnap",
+              "Name": "altsnap",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "窗口布局辅助（Alt+拖拽）"
+            },
+            {
+              "Id": "everything",
+              "Name": "everything",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Windows 毫秒级文件名搜索"
+            },
+            {
+              "Id": "everythingtoolbar",
+              "Name": "everythingtoolbar",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Everything 任务栏搜索集成"
+            },
+            {
+              "Id": "Flow-Launcher",
+              "Name": "flow-launcher",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "应用启动器"
+            },
+            {
+              "Id": "abgox.InputTip-zip",
+              "Name": "InputTip",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "输入法状态提示"
+            },
+            {
+              "Id": "PixPin.PixPin",
+              "Name": "pixpin",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "截图 / 贴图 / 录屏工具"
+            },
+            {
+              "Id": "powertoys",
+              "Name": "powertoys",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Microsoft 官方效率工具集"
+            }
+          ]
+        },
+        {
+          "title": "实用工具",
+          "packages": [
+            {
+              "Id": "rufus",
+              "Name": "rufus",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "可启动 USB 制作工具"
+            },
+            {
+              "Id": "BeyondDimension.Steampp",
+              "Name": "steampp",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "Steam 工具箱（Watt Toolkit）"
+            },
+            {
+              "Id": "windirstat",
+              "Name": "windirstat",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "磁盘占用可视化工具"
+            },
+            {
+              "Id": "owu.wsl-dashboard",
+              "Name": "wsl-dashboard",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "WSL 实例管理面板"
+            },
+            {
+              "Id": "OctasoftLtd.WSLUI",
+              "Name": "wsl-ui",
+              "Source": "abyss",
+              "ManagerName": "scoop",
+              "description": "WSL 发行版管理 GUI"
+            }
+          ]
+        },
+        {
+          "title": "窗口与状态栏",
+          "packages": [
+            {
+              "Id": "glazewm",
+              "Name": "glazewm",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Windows 平铺式窗口管理器"
+            },
+            {
+              "Id": "komorebi",
+              "Name": "komorebi",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Windows 平铺式窗口管理器"
+            },
+            {
+              "Id": "tacky-borders",
+              "Name": "tacky-borders",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "窗口边框美化"
+            },
+            {
+              "Id": "yasb",
+              "Name": "yasb",
+              "Source": "extras",
+              "ManagerName": "scoop",
+              "description": "Windows 状态栏"
+            },
+            {
+              "Id": "zebar",
+              "Name": "zebar",
+              "Source": "main",
+              "ManagerName": "scoop",
+              "description": "Windows 状态栏"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "字体",
+      "defaultSelected": true,
+      "packages": [
+        {
+          "Id": "JetBrainsMono-NF",
+          "Name": "JetBrainsMono-NF",
+          "Source": "nerd-fonts",
+          "ManagerName": "scoop",
+          "description": "JetBrains Mono Nerd Font"
+        }
+      ]
+    },
+    {
+      "title": "未分类",
+      "packages": [
+        {
+          "Id": "Docker.DockerDesktop",
+          "Name": "Docker Desktop",
+          "Source": "winget",
+          "ManagerName": "winget"
+        },
+        {
+          "Id": "chezmoi",
+          "Name": "Chezmoi",
+          "Source": "main",
+          "ManagerName": "scoop"
+        },
+        {
+          "Id": "innounp",
+          "Name": "Innounp",
+          "Source": "main",
+          "ManagerName": "scoop"
+        }
+      ]
+    }
+  ]
+}

@@ -11,6 +11,7 @@
 #   .\setup.ps1 clean        # 清理 logs；backup 保留最近一份；-All 清除全部 backup 与 state
 #   .\setup.ps1 link         # 重新应用配置文件链接
 #   .\setup.ps1 harvest      # 反向回收：把运行态 Dest 配置复制回 dotfiles Src（别名 hv）
+#   .\setup.ps1 merge        # 把 UniGetUI 导出的 packages.ubundle 合并回 packages.json
 #   .\setup.ps1 cd           # 进入 windots 项目目录
 # 参数：
 #   -WhatIf       预演模式
@@ -146,12 +147,37 @@ switch ($cmd) {
             Write-Err (msg 'catalog.missing')
             exit 1
         }
+        if (-not $ctx.WhatIf) {
+            $picked = Invoke-WindotsCatalogPackagePrompt -ConfigRoot $personal
+            if ($null -eq $picked) {
+                Write-Info (msg 'interactive.cancelled')
+                exit 0
+            }
+            Write-WindotsSelectionBundle -ConfigRoot $personal -Packages @($picked)
+        }
         Invoke-WindotsCatalogInstall -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx
         exit 0
     }
     'clean' {
         Invoke-Clean -Ctx $ctx -All:$All
         exit 0
+    }
+    'merge' {
+        $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
+        switch (Invoke-WindotsMerge -ConfigRoot $personal -WhatIf:$ctx.WhatIf) {
+            'bundle-missing' {
+                Write-Err (msg 'merge.bundle.missing')
+                exit 1
+            }
+            'planned' {
+                Write-Plan (msg 'merge.plan')
+                exit 0
+            }
+            default {
+                Write-Success (msg 'merge.done')
+                exit 0
+            }
+        }
     }
     'init' {
         $personalRoot = Resolve-WindotsPersonalConfig -UserHome $HOME -Ask {

@@ -2,3 +2,4 @@ logs
 backup
 
 .windots-state.psd1
+*.ubundle
