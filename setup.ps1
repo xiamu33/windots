@@ -6,14 +6,11 @@
 # 用法：
 #   .\setup.ps1              # 智能默认：无 state → init；有 state → install
 #   .\setup.ps1 init         # 全量交互初始化
-#   .\setup.ps1 install      # 增选包并安装（别名 i）
-#   .\setup.ps1 uninstall    # 取消选包并从 scoop 卸载（别名 rm）
-#   .\setup.ps1 update       # scoop update * + chezmoi（别名 up）
-#   .\setup.ps1 migrate      # 单包 user↔global scope 迁移
+#   .\setup.ps1 install      # 把当前选择交给 UniGetUI 安装（别名 i）
+#   .\setup.ps1 update       # 拉取个人配置仓库（别名 up）
 #   .\setup.ps1 clean        # 清理 logs；backup 保留最近一份；-All 清除全部 backup 与 state
 #   .\setup.ps1 link         # 重新应用配置文件链接
 #   .\setup.ps1 harvest      # 反向回收：把运行态 Dest 配置复制回 dotfiles Src（别名 hv）
-#   .\setup.ps1 doctor       # 环境健康检查
 #   .\setup.ps1 cd           # 进入 windots 项目目录
 # 参数：
 #   -WhatIf       预演模式
@@ -95,7 +92,6 @@ $cmd = $Command.ToLowerInvariant().Trim()
 $cmdAliases = @{
     'i'  = 'install'
     'up' = 'update'
-    'rm' = 'uninstall'
     'hv' = 'harvest'
 }
 if ($cmdAliases.ContainsKey($cmd)) {
@@ -115,10 +111,6 @@ switch ($cmd) {
             exit 0
         }
         Invoke-Update -Ctx $ctx
-        exit 0
-    }
-    'doctor' {
-        Invoke-Doctor -RepoRoot $Script:Root
         exit 0
     }
     'cd' {
@@ -150,29 +142,11 @@ switch ($cmd) {
             exit 1
         }
         $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
-        if (Test-Path -LiteralPath (Join-Path $personal 'packages.json')) {
-            Invoke-WindotsCatalogInstall -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx
-            exit 0
-        }
-        $plan = Invoke-InteractivePackages -Ctx $ctx -State $state
-        if ($null -eq $plan) { exit 0 }
-        Invoke-Install -Ctx $ctx -Plan $plan
-        exit 0
-    }
-    'uninstall' {
-        if (-not $state) {
-            Write-Err (msg 'uninstall.state.missing.err')
+        if (-not (Test-Path -LiteralPath (Join-Path $personal 'packages.json'))) {
+            Write-Err (msg 'catalog.missing')
             exit 1
         }
-        Invoke-Uninstall -Ctx $ctx -State $state
-        exit 0
-    }
-    'migrate' {
-        if (-not $state) {
-            Write-Err (msg 'migrate.state.missing.err')
-            exit 1
-        }
-        Invoke-Migrate -Ctx $ctx -State $state
+        Invoke-WindotsCatalogInstall -ConfigRoot $personal -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx
         exit 0
     }
     'clean' {
@@ -194,45 +168,33 @@ switch ($cmd) {
             }
         }
         $ctx | Add-Member -NotePropertyName PersonalRoot -NotePropertyValue $personalRoot -Force
+        if (-not (Test-Path -LiteralPath (Join-Path $personalRoot 'packages.json'))) {
+            Write-Err (msg 'catalog.missing')
+            exit 1
+        }
         $personalCatalog = Import-WindotsPersonalCatalog -PersonalRoot $personalRoot
         $ctx | Add-Member -NotePropertyName PersonalCatalog -NotePropertyValue $personalCatalog -Force
         if (-not $state -or $Reconfigure) {
-            $state = Invoke-Interactive -Ctx $ctx
+            $state = Invoke-WindotsCatalogQuestions -Ctx $ctx
             if ($null -eq $state) { exit 0 }
         }
         else {
             Clear-Host
             Write-Step (msg 'setup.state.title')
-            Write-Plan (msg 'setup.state.timestamp' $state['Timestamp'])
-            Write-Plan (msg 'setup.state.proxy'     $(if ($state['Proxy_Enabled']) { $state['Proxy_Url'] } else { msg 'interactive.plan.proxy.none' }))
             Write-ScoopSetConfigPlan -ScoopConfig $ctx.Settings.Scoop -UseMirror ([bool]$state['Scoop_Mirror'])
-            $savedSelected = @()
-            if ($state.Contains('Selected_Packages') -and $null -ne $state['Selected_Packages']) {
-                $savedSelected = @($state['Selected_Packages'] | ForEach-Object { [string]$_ })
-            }
-            Write-PackageList -TitleKey 'setup.state.packages' `
-                -SelectedNames $savedSelected `
-                -ScoopApps     @($state['Scoop_Apps'] | ForEach-Object { [string]$_ }) `
-                -PackagesDef   $ctx.Packages `
-                -State         $state
             Write-Plan (msg 'setup.state.chezmoi'   $(if ($state['Chezmoi_Use']) { $state['Chezmoi_User'] } else { msg 'interactive.plan.chezmoi.skip' }))
             Write-Plan (msg 'setup.state.conflict'  $state['Conflict_Mode'])
             Write-Plan (msg 'setup.state.linkmode'  $state['Link_Mode'])
             Write-Info ''
             $useSaved = Read-YesNo -Prompt (msg 'setup.state.use.prompt') -Default $true
             if (-not $useSaved) {
-                $state = Invoke-Interactive -Ctx $ctx
+                $state = Invoke-WindotsCatalogQuestions -Ctx $ctx
                 if ($null -eq $state) { exit 0 }
             }
         }
-        if (Test-Path -LiteralPath (Join-Path $personalRoot 'packages.json')) {
-            Invoke-WindotsBootstrap -Ctx $ctx -State $state
-            Invoke-WindotsCatalogInstall -ConfigRoot $personalRoot -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx -Elevate
-            Invoke-WindotsChezmoi -Ctx $ctx -State $state
-        }
-        else {
-            Invoke-Init -Ctx $ctx -State $state
-        }
+        Invoke-WindotsBootstrap -Ctx $ctx -State $state
+        Invoke-WindotsCatalogInstall -ConfigRoot $personalRoot -ScoopRoot (Get-ScoopUserRoot) -State $state -Ctx $ctx -Elevate
+        Invoke-WindotsChezmoi -Ctx $ctx -State $state
         exit 0
     }
     default {

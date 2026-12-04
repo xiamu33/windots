@@ -370,7 +370,8 @@
     'setup.state.missing.err'                = '未找到 state 文件，请先运行 windots init 完成初始化'
     'setup.reconfigure.init.hint'            = '-Reconfigure 仅对 init 有效，请使用 windots init -Reconfigure'
     'setup.cmd.unknown'                      = '未知子命令：{0}'
-    'setup.cmd.hint'                         = '可用子命令：init, install (i), uninstall (rm), update (up), migrate, clean, link, harvest (hv), doctor, cd'
+    'catalog.missing'                        = '个人配置目录里没有 packages.json'
+    'setup.cmd.hint'                         = '可用子命令：init, install (i), update (up), clean, link, harvest (hv), cd'
 
     # --- cd ---
     'cd.done'                                = '已进入 {0}'

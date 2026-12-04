@@ -370,7 +370,8 @@
     'setup.state.missing.err'                = 'State file not found. Please run windots init first.'
     'setup.reconfigure.init.hint'            = '-Reconfigure only applies to init; use windots init -Reconfigure'
     'setup.cmd.unknown'                      = 'Unknown command: {0}'
-    'setup.cmd.hint'                         = 'Available commands: init, install (i), uninstall (rm), update (up), migrate, clean, link, harvest (hv), doctor, cd'
+    'catalog.missing'                        = 'packages.json is missing from the personal config directory'
+    'setup.cmd.hint'                         = 'Available commands: init, install (i), update (up), clean, link, harvest (hv), cd'
 
     # --- cd ---
     'cd.done'                                = 'Changed directory to {0}'

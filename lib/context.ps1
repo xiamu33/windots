@@ -26,7 +26,7 @@ function Get-State {
     if (-not (Test-Path $StatePath)) { return $null }
     try {
         $s = Import-PowerShellDataFile -Path $StatePath
-        if (-not $s.Contains('Proxy_Enabled')) { return $null }
+        if (-not $s.Contains('Conflict_Mode') -and -not $s.Contains('Proxy_Enabled')) { return $null }
         return $s
     }
     catch { }
