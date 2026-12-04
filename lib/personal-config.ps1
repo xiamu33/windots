@@ -84,5 +84,5 @@ function Import-WindotsPersonalCatalog {
     if (-not (Test-Path -LiteralPath $catalogPath)) {
         return $null
     }
-    return @(Get-WindotsCatalogSelection -ConfigRoot $PersonalRoot)
+    return ,@(Get-WindotsCatalogSelection -ConfigRoot $PersonalRoot)
 }

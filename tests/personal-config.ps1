@@ -60,6 +60,10 @@ try {
     New-Item -ItemType Directory -Path $emptyPersonal -Force | Out-Null
     $emptyCatalog = Import-WindotsPersonalCatalog -PersonalRoot $emptyPersonal
     Assert-True -Condition ($null -eq $emptyCatalog) -Message 'missing packages.json does not fall back to another directory'
+    Write-Utf8 -Path (Join-Path $emptyPersonal 'packages.json') -Text '{"groups":[]}'
+    $emptySelection = Import-WindotsPersonalCatalog -PersonalRoot $emptyPersonal
+    Assert-True -Condition ($null -ne $emptySelection) -Message 'an empty catalog is still a catalog'
+    Assert-Equal -Actual @($emptySelection).Count -Expected 0 -Message 'an empty catalog has no selected packages'
     Remove-Item -LiteralPath $emptyHome -Recurse -Force -ErrorAction SilentlyContinue
 }
 finally {

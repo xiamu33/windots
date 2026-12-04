@@ -215,7 +215,7 @@ switch ($cmd) {
                 if ($null -eq $state) { exit 0 }
             }
         }
-        if ($null -ne $personalCatalog) {
+        if (Test-Path -LiteralPath (Join-Path $personalRoot 'packages.json')) {
             Invoke-WindotsBootstrap -Ctx $ctx -State $state
         }
         else {
