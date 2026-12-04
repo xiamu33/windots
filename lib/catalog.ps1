@@ -255,10 +255,10 @@ function Merge-WindotsCatalogBundle {
         $bundle = Read-WindotsJsonFile -Path $bundlePath
     }
     if ($null -eq $catalog) {
-        $catalog = [pscustomobject]@{ groups = @() }
+        $catalog = [pscustomobject]@{ Groups = @() }
     }
     if ($null -eq $catalog.PSObject.Properties['groups'] -or $null -eq $catalog.groups) {
-        $catalog | Add-Member -NotePropertyName groups -NotePropertyValue @() -Force
+        $catalog | Add-Member -NotePropertyName Groups -NotePropertyValue @() -Force
     }
 
     $known = @{}
@@ -305,8 +305,8 @@ function Merge-WindotsCatalogBundle {
         }
         if ($null -eq $unsorted) {
             $groups.Add([pscustomobject]@{
-                    title    = '未分类'
-                    packages = @($added.ToArray())
+                    Title    = '未分类'
+                    Packages = @($added.ToArray())
                 })
         }
         else {
@@ -315,8 +315,8 @@ function Merge-WindotsCatalogBundle {
                 if ($null -ne $package) { $packages.Add($package) }
             }
             foreach ($package in $added) { $packages.Add($package) }
-            if ($null -eq $unsorted.PSObject.Properties['packages']) {
-                $unsorted | Add-Member -NotePropertyName packages -NotePropertyValue @($packages.ToArray()) -Force
+            if ($null -eq $unsorted.PSObject.Properties['Packages']) {
+                $unsorted | Add-Member -NotePropertyName Packages -NotePropertyValue @($packages.ToArray()) -Force
             }
             else {
                 $unsorted.packages = @($packages.ToArray())

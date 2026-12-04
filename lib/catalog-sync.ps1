@@ -1,6 +1,7 @@
 # =====================================================================
 # Windots 清单配置同步 (lib/catalog-sync.ps1)
-# 只处理当前选择里带配置映射的软件。SCOOP_PATH 展开到用户级 scoop 根。
+# 软件上的 configs 只随当前选择链接。清单顶层的 configs 每次都链接。
+# SCOOP_PATH 展开到调用方给出的 scoop 根；其余占位符与 glob 与 packages.psd1 相同。
 # =====================================================================
 
 function Expand-WindotsCatalogPath {
@@ -26,10 +27,65 @@ function Expand-WindotsCatalogPath {
         }
     }
 
+    if ($expanded -eq 'PROFILE') { return $PROFILE }
+    if ($expanded -eq 'PROFILE_CurrentUserAllHosts') { return $PROFILE.CurrentUserAllHosts }
+    foreach ($entry in @(
+            @{ Key = 'PROFILE_ROOT'; Root = (Split-Path -Parent $PROFILE) }
+            @{ Key = 'HOME'; Root = $HOME }
+            @{ Key = 'APPDATA'; Root = $env:APPDATA }
+            @{ Key = 'LOCAL_APPDATA'; Root = $env:LOCALAPPDATA }
+            @{ Key = 'HOMEPATH'; Root = $env:HOMEPATH }
+        )) {
+        $key = [string]$entry.Key
+        $slash = "$key\"
+        $fwd = "$key/"
+        if ($expanded -eq $key) { return [string]$entry.Root }
+        if ($expanded.StartsWith($slash) -or $expanded.StartsWith($fwd)) {
+            $rest = $expanded.Substring($key.Length).TrimStart('\', '/')
+            return (Join-Path ([string]$entry.Root) $rest)
+        }
+    }
+
     if (-not [System.IO.Path]::IsPathRooted($expanded)) {
         $expanded = Join-Path $ConfigRoot ($expanded -replace '/', '\')
     }
     return $expanded
+}
+
+function Add-WindotsCatalogResolvedLinks {
+    param(
+        $Links,
+        [Parameter(Mandatory)][string] $ConfigRoot,
+        [Parameter(Mandatory)][string] $ScoopRoot,
+        [string] $Src,
+        [string] $Dest,
+        [string] $Id
+    )
+
+    if ([string]::IsNullOrWhiteSpace($Src) -or [string]::IsNullOrWhiteSpace($Dest)) { return }
+    $destExpanded = Expand-WindotsCatalogPath -Path $Dest -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot
+    $hasGlob = ($Src.IndexOf('*') -ge 0) -or ($Src.IndexOf('?') -ge 0) -or ($destExpanded.IndexOf('*') -ge 0) -or ($destExpanded.IndexOf('?') -ge 0)
+    if (-not $hasGlob) {
+        $srcPath = $Src
+        if (-not [System.IO.Path]::IsPathRooted($srcPath)) {
+            $srcPath = Join-Path $ConfigRoot ($srcPath -replace '/', '\')
+        }
+        $Links.Add([pscustomobject]@{
+                Src  = $srcPath
+                Dest = $destExpanded
+                Id   = $Id
+            })
+        return
+    }
+
+    foreach ($pair in @(Expand-DotfilesGlobEntry -SrcPattern $Src -DestPattern $destExpanded -RepoRoot $ConfigRoot)) {
+        if ($null -eq $pair) { continue }
+        $Links.Add([pscustomobject]@{
+                Src  = [string]$pair.Src
+                Dest = [string]$pair.Dest
+                Id   = $Id
+            })
+    }
 }
 
 function Test-CatalogLinkIntact {
@@ -82,21 +138,23 @@ function Get-WindotsCatalogConfigLinks {
 
     $catalog = Read-WindotsJsonFile -Path (Join-Path $ConfigRoot 'packages.json')
     $links = [System.Collections.Generic.List[object]]::new()
+    foreach ($config in @(Get-WindotsNoteProperty -Object $catalog -Name 'configs')) {
+        if ($null -eq $config) { continue }
+        Add-WindotsCatalogResolvedLinks -Links $links -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot `
+            -Src ([string](Get-WindotsNoteProperty -Object $config -Name 'src')) `
+            -Dest ([string](Get-WindotsNoteProperty -Object $config -Name 'dest')) `
+            -Id ''
+    }
     foreach ($package in @(Get-CatalogPackageList -Node $catalog)) {
         if ($null -eq $package) { continue }
         $key = Get-WindotsPackageIdentity -Package $package
         if (-not $wanted.ContainsKey($key)) { continue }
-        $configs = @(Get-WindotsNoteProperty -Object $package -Name 'configs')
-        foreach ($config in $configs) {
+        foreach ($config in @(Get-WindotsNoteProperty -Object $package -Name 'configs')) {
             if ($null -eq $config) { continue }
-            $src = [string](Get-WindotsNoteProperty -Object $config -Name 'src')
-            $dest = [string](Get-WindotsNoteProperty -Object $config -Name 'dest')
-            if ([string]::IsNullOrWhiteSpace($src) -or [string]::IsNullOrWhiteSpace($dest)) { continue }
-            $links.Add([pscustomobject]@{
-                    Src  = (Expand-WindotsCatalogPath -Path $src -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot)
-                    Dest = (Expand-WindotsCatalogPath -Path $dest -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot)
-                    Id   = [string]$package.Id
-                })
+            Add-WindotsCatalogResolvedLinks -Links $links -ConfigRoot $ConfigRoot -ScoopRoot $ScoopRoot `
+                -Src ([string](Get-WindotsNoteProperty -Object $config -Name 'src')) `
+                -Dest ([string](Get-WindotsNoteProperty -Object $config -Name 'dest')) `
+                -Id ([string]$package.Id)
         }
     }
 
@@ -134,8 +192,12 @@ function Invoke-WindotsCatalogLink {
                 Write-Warning "config destination is a directory: $($link.Dest)"
                 continue
             }
-            if (Test-CatalogLinkIntact -Src $link.Src -Dest $link.Dest) { continue }
-            if (Test-CatalogFileSame -Left $link.Src -Right $link.Dest) { continue }
+            $applied = switch ($mode) {
+                'hardlink' { Test-SameNtfsFile -Path1 $link.Src -Path2 $link.Dest }
+                'symlink' { Test-CatalogLinkIntact -Src $link.Src -Dest $link.Dest }
+                default { Test-CatalogFileSame -Left $link.Src -Right $link.Dest }
+            }
+            if ($applied) { continue }
             if ($conflict -eq 'keep' -or $WhatIf) { continue }
             if ($conflict -eq 'backup') {
                 Copy-Item -LiteralPath $link.Dest -Destination ($link.Dest + '.bak') -Force
@@ -154,6 +216,14 @@ function Invoke-WindotsCatalogLink {
             'symlink' { New-Item -ItemType SymbolicLink -Path $link.Dest -Target $link.Src | Out-Null }
             'hardlink' { New-Item -ItemType HardLink -Path $link.Dest -Target $link.Src | Out-Null }
             default { Copy-Item -LiteralPath $link.Src -Destination $link.Dest -Force }
+        }
+        if ((Get-Command Write-Success -ErrorAction SilentlyContinue) -and (Get-Command msg -ErrorAction SilentlyContinue)) {
+            $key = switch ($mode) {
+                'hardlink' { 'links.hardlink.ok' }
+                'symlink' { 'links.symlink.ok' }
+                default { 'links.copy.ok' }
+            }
+            Write-Success (msg $key $link.Dest $link.Src)
         }
     }
 }
