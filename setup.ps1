@@ -109,6 +109,11 @@ if ($cmd -eq '') {
 
 switch ($cmd) {
     'update' {
+        $personal = Get-WindotsPersonalConfigPath -UserHome $HOME
+        if (Test-Path -LiteralPath (Join-Path $personal 'packages.json')) {
+            Invoke-WindotsPersonalUpdate -ConfigRoot $personal -Ctx $ctx
+            exit 0
+        }
         Invoke-Update -Ctx $ctx
         exit 0
     }

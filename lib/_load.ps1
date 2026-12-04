@@ -32,6 +32,7 @@ $_libDir = $PSScriptRoot
 . "$_libDir\commands\migrate.ps1"
 . "$_libDir\commands\uninstall.ps1"
 . "$_libDir\commands\clean.ps1"
+. "$_libDir\commands\personal-update.ps1"
 . "$_libDir\commands\update.ps1"
 . "$_libDir\commands\link.ps1"
 . "$_libDir\commands\harvest.ps1"
