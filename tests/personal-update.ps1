@@ -45,6 +45,21 @@ try {
     $after = [System.IO.File]::ReadAllBytes($statePath)
     Assert-True -Condition ([Convert]::ToBase64String($before) -eq [Convert]::ToBase64String($after)) -Message 'local runtime state survives the pull'
 
+    $calls = 0
+    try {
+        Invoke-WindotsPersonalUpdate -ConfigRoot $root -Ctx ([pscustomobject]@{ WhatIf = $false }) -Git {
+            $script:calls++
+            Write-Utf8 -Path (Join-Path $root '.windots-state.psd1') -Text "@{ Conflict_Mode = 'keep' }`n"
+            throw 'git pull failed'
+        }
+    }
+    catch {
+        Assert-True -Condition ($_.Exception.Message -match 'git pull failed') -Message 'a failed pull is still a failure'
+    }
+    Assert-Equal -Actual $calls -Expected 1 -Message 'a failed pull was attempted'
+    $afterFailed = [System.IO.File]::ReadAllBytes($statePath)
+    Assert-True -Condition ([Convert]::ToBase64String($before) -eq [Convert]::ToBase64String($afterFailed)) -Message 'a failed pull still restores runtime state'
+
     $marker = Join-Path $root 'whatif.txt'
     Invoke-WindotsPersonalUpdate -ConfigRoot $root -Ctx ([pscustomobject]@{ WhatIf = $true }) -Git {
         Write-Utf8 -Path $marker -Text 'pulled'

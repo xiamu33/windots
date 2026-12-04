@@ -19,17 +19,26 @@ function Invoke-WindotsPersonalUpdate {
         $stateBytes = [System.IO.File]::ReadAllBytes($statePath)
     }
 
-    if ($Git) {
-        & $Git $ConfigRoot
+    $pullError = $null
+    try {
+        if ($Git) {
+            & $Git $ConfigRoot
+        }
+        else {
+            & git -C $ConfigRoot pull
+            if ($LASTEXITCODE -ne 0) {
+                $pullError = "git pull failed with exit $LASTEXITCODE"
+            }
+        }
     }
-    else {
-        & git -C $ConfigRoot pull
-        if ($LASTEXITCODE -ne 0) {
-            throw "git pull failed with exit $LASTEXITCODE"
+    catch {
+        $pullError = $_.Exception.Message
+    }
+    finally {
+        if ($null -ne $stateBytes) {
+            [System.IO.File]::WriteAllBytes($statePath, $stateBytes)
         }
     }
 
-    if ($null -ne $stateBytes) {
-        [System.IO.File]::WriteAllBytes($statePath, $stateBytes)
-    }
+    if ($null -ne $pullError) { throw $pullError }
 }
